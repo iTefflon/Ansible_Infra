@@ -1,0 +1,4 @@
+paquetes_basicos:
+  - htop
+  - tree
+  - curl

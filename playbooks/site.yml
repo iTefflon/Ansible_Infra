@@ -1,0 +1,8 @@
+---
+- name: Playbook maestro
+  hosts: clientes
+  become: yes
+  roles:
+    - paquetes_basicos
+    - hardening
+    - backup

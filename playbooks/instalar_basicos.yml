@@ -1,0 +1,7 @@
+---
+- name: Instalar paquetes basicos en todos los nodos
+  hosts: clientes
+  become: yes
+
+  roles:
+   - paquetes_basicos

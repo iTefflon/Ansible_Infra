@@ -1,0 +1,6 @@
+[clientes]
+node2 ansible_host=192.168.122.102
+node3 ansible_host=192.168.122.103
+
+[controlador]
+localhost ansible_connection=local

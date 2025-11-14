@@ -1,0 +1,22 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for backup
+- name: Crear directorio de Backups
+  file:
+    path: /backups
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Generar fecha para el backup
+  command: date +%Y-%m%d_%H-%M-%S
+  register: fecha_backup
+
+- name: Crear backup comprimido de /etc
+  command: tar -czf /backups/etc_{{ fecha_backup.stdout }}.tar.gz /etc
+  become: yes
+
+- name: Limpíar backups con mas de 7 dias
+  command: find /backups -type f -mtime +7 -delete
+  become: yes

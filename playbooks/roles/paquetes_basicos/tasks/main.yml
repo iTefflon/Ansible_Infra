@@ -1,0 +1,15 @@
+---
+# task/main.yml
+- name: Actualizar repositorios
+  apt:
+    update_cache: yes
+
+- name: Instalar paquetes basicos
+  apt:
+    name:
+      - htop
+      - tree
+      - curl
+      - git
+      - vim
+    state: present

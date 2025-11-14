@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for hardening
+
+- name: restart ssh
+  service:
+    name: ssh
+    state: restarted
